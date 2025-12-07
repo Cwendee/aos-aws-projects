@@ -52,3 +52,4 @@ resources/docs
 storage/framework/laravel-excel/
 /.scribe
 /.env.testing
+shopwise.zip
