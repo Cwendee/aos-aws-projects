@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-shopwise-eks-deployment    # Update as needed
+  namespace: dev-shopwise-eks-namespace    # Update as needed, must match Service metadata.namespace
+  labels:
+    app: shopwise-app    # Must match Service selector.app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shopwise-app    # Must match Service selector.app
+  template:
+    metadata:
+      labels:
+        app: shopwise-app    # Must match Service selector.app
+    spec:
+      serviceAccountName: dev-shopwise-eks-service-account    # Update as needed
+      volumes:
+      - name: secrets-store-inline
+        csi:
+          driver: secrets-store.csi.k8s.io
+          readOnly: true
+          volumeAttributes:
+            secretProviderClass: dev-shopwise-eks-secret-provider-class    # Update as needed, must match SecretProviderClass metadata.name
+      containers:
+      - name: dev-shopwise-eks-container    # Update as needed
+        image: 851890292046.dkr.ecr.us-east-1.amazonaws.com/shopwise:latest    # Update as needed
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80    # Update as needed, must match Service ports.targetPort
+        volumeMounts:
+        - name: secrets-store-inline
+          mountPath: "/mnt/secrets-store"
+          readOnly: true

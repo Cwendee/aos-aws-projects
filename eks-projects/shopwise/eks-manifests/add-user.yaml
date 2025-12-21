@@ -1,0 +1,16 @@
+# add-user.yaml
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: dev-shopwise-eks-cluster
+  region: us-east-1
+
+# IAM is the root element for this block
+iam:
+  # The users array is directly under iam
+  users:
+    - userARN: arn:aws:iam::851890292046:user/cloud-project
+      userName: cloud-project-user
+      groups:
+        - system:masters
